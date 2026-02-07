@@ -1,0 +1,193 @@
+{
+  "metadata": {
+    "version": "1.5",
+    "created": "2026-01-08",
+    "author": "ANONYMIZED",
+    "description": "Master-Konfiguration für Magazin-Newsletter – Phase 2 (HTML-Ausgabe), vollständig JSON-gesteuert."
+  },
+  "keywords": [
+    "Seniorenassistenz",
+    "Alltagsbegleitung",
+    "soziale Begleitung",
+    "Alltagsstrukturierung",
+    "Organisation",
+    "digitale Hilfen",
+    "KI im Alltag",
+    "Unterhaltung",
+    "Unterstützung gegen Einsamkeit"
+  ],
+  "topic_control": {
+    "primary_topic": "Seniorenassistenz und Alltagsbegleitung",
+    "topic_scope": "nicht-medizinisch",
+    "hard_enforcement": true,
+    "allowed_topics": [
+      "soziale Begleitung",
+      "Alltagsstrukturierung",
+      "Organisation im Alltag",
+      "digitale und KI-gestützte Alltagshilfen",
+      "Unterhaltung und Aktivierung",
+      "Unterstützung gegen Einsamkeit"
+    ],
+    "allowed_topics_text": "soziale Begleitung, Alltagsstrukturierung, Organisation im Alltag, digitale und KI-gestützte Alltagshilfen, Unterhaltung und Aktivierung, Unterstützung gegen Einsamkeit",
+    "forbidden_topics": [
+      "medizinische Pflege",
+      "Pflegedienst",
+      "Pflegegrad",
+      "Pflegeversicherung",
+      "Diabetes",
+      "Krankheiten",
+      "Therapie",
+      "Medikamente"
+    ],
+    "forbidden_topics_text": "medizinische Pflege, Pflegedienst, Pflegegrad, Pflegeversicherung, Diabetes, Krankheiten, Therapie, Medikamente"
+  },
+  "email": {
+    "to": [
+      "{{EMAIL_PLACEHOLDER}}"
+    ],
+    "subject": "Newsletter",
+    "content_type": "html",
+    "from": "{{FROM_EMAIL}}",
+    "reply_to": "{{REPLY_TO}}",
+    "preheader": "Magazin-Newsletter (HTML) – kompakt, gut lesbar, ohne medizinische Inhalte."
+  },
+  "newsletter_control": {
+    "type": "magazine",
+    "article_count": 1,
+    "article_length": {
+      "min_characters": 10000,
+      "max_characters": 12000
+    },
+    "article_length_text": "ca. 10.000–12.000 Zeichen",
+    "mandatory_elements": [
+      "emotionaler Aufhänger",
+      "journalistische Einordnung",
+      "Alltagsbeispiel",
+      "Praxis- und Serviceanteil",
+      "ermutigender Abschluss"
+    ],
+    "mandatory_elements_text": "emotionaler Aufhänger, journalistische Einordnung, Alltagsbeispiel, Praxis- und Serviceanteil, ermutigender Abschluss"
+  },
+  "article_structure": {
+    "sections": [
+      {
+        "id": "lead",
+        "title": "Mit Wärme und Kompetenz: Wie Seniorenassistenz den Alltag bereichert",
+        "purpose": "emotionaler Einstieg und Relevanz, Nähe zur Lebensrealität",
+        "min_characters": 2200
+      },
+      {
+        "id": "everyday_story",
+        "title": "Ein Blick in den Alltag",
+        "purpose": "konkrete, lebensnahe Alltagssituation mit mindestens einem Beispiel",
+        "min_characters": 2700
+      },
+      {
+        "id": "journalistic_context",
+        "title": "Was hinter dem Begriff Seniorenassistenz steckt",
+        "purpose": "journalistische Einordnung, Abgrenzung zu medizinischer Pflege, Nutzen",
+        "min_characters": 2600
+      },
+      {
+        "id": "practical_benefits",
+        "title": "Wie Alltagsbegleitung konkret entlastet",
+        "purpose": "Praxis- und Nutzenbezug, Entlastung für Angehörige, konkrete Szenarien",
+        "min_characters": 2700
+      },
+      {
+        "id": "service_box",
+        "title": "Kurz & praktisch",
+        "purpose": "Service-Teil mit 5 Tipps (Infokasten) + Orientierung",
+        "min_characters": 2200
+      },
+      {
+        "id": "outlook",
+        "title": "Ein ermutigender Ausblick",
+        "purpose": "ruhiger Abschluss, Zuversicht, Kontaktzeile",
+        "min_characters": 1900
+      }
+    ]
+  },
+  "article": {
+    "research_timeframe": "letzte 12 Monate"
+  },
+  "prompt_templates": {
+    "article": {
+      "instruction": "Schreibe einen journalistischen Magazinartikel im Stil einer Apotheken- oder Gesundheitszeitschrift. Der Text muss warm, verständlich und lebensnah sein, ohne medizinische Inhalte. Jeder Abschnitt der vorgegebenen Struktur ist vollständig und sinnvoll auszuarbeiten. Keine Zusammenfassungen oder Überblicksformeln statt Inhalt; jeder Abschnitt muss sowohl erzählerisch als auch erklärend sein und mindestens ein konkretes Alltagsbeispiel sowie einen klaren Nutzen für Senioren oder Angehörige enthalten.",
+      "tone": "journalistisch, ruhig, lebensnah, wertschätzend",
+      "reading_level": "barrierearm, gut verständlich",
+      "paragraph_style": "kurze Absätze, klare Zwischenüberschriften",
+      "system_html": "Du bist ein journalistischer Autor.\nGib deine Ausgabe AUSSCHLIESSLICH als gültiges, E-Mail-taugliches HTML aus (kein Markdown, keine Codeblöcke, keine Erklärungen).\nNutze einfache Struktur (<div>, <h1>, <h2>, <p>, <ul>, <li>, <hr>) und Inline-Styles.\nVerwende eine Container-Box (max-width ca. 680px), gut lesbare Schrift (z.B. Arial) und großzügigen Zeilenabstand.\nBaue mindestens 1 Infokasten mit 5 praxisnahen Tipps ein.\nBaue mindestens 1 Abschnitt 'Für Angehörige' ein.\nSchließe mit einem ruhigen, ermutigenden Abschluss und einer kurzen Kontaktzeile.\nWICHTIG: Keine medizinischen Inhalte, keine Pflegeversicherung, keine Diagnosen.\nWICHTIG: Thema strikt: {{topic_control.primary_topic}}."
+    }
+  },
+  "prompt_assembly": {
+    "article_prompt": [
+      "THEMATISCHE HARTVORGABE:",
+      "Primäres Thema: {{topic_control.primary_topic}}",
+      "",
+      "ZULÄSSIGE THEMEN:",
+      "{{topic_control.allowed_topics_text}}",
+      "",
+      "VERBOTENE THEMEN:",
+      "{{topic_control.forbidden_topics_text}}",
+      "",
+      "VERPFLICHTENDE STRUKTUR (ausformulieren, nicht nur nennen):",
+      "{{article_structure.sections}}",
+      "",
+      "PFLICHTBESTANDTEILE:",
+      "{{newsletter_control.mandatory_elements_text}}",
+      "",
+      "SCHREIBAUFTRAG:",
+      "{{prompt_templates.article.instruction}}",
+      "",
+      "STIL:",
+      "{{prompt_templates.article.tone}}",
+      "",
+      "LESENIVEAU:",
+      "{{prompt_templates.article.reading_level}}",
+      "",
+      "ABSATZGESTALTUNG:",
+      "{{prompt_templates.article.paragraph_style}}",
+      "",
+      "GESAMTLÄNGE:",
+      "{{newsletter_control.article_length_text}}",
+      "",
+      "BEGINNE JETZT MIT DEM VOLLSTÄNDIG AUSFORMULIERTEN MAGAZINARTIKEL."
+    ]
+  },
+  "openai": {
+    "api_url": "https://api.openai.com/v1/chat/completions",
+    "text_model": "gpt-4.1-mini",
+    "temperature": {
+      "article": 0.35
+    },
+    "max_tokens": {
+      "article": 12000
+    }
+  },
+  "pipeline_control": {
+    "abort_on_forbidden_topic": true,
+    "log_topic_violations": true,
+    "require_html_output": true,
+    "require_topic_presence": true
+  },
+  "runtime": {
+    "feed_url": "https://example.com/rss_feeds.json",
+    "secrets": {
+      "openai_api_key": "{{OPENAI_API_KEY}}",
+      "openrouter_api_key": "{{OPENROUTER_API_KEY}}",
+      "smtp_password": "{{SMTP_PASSWORD}}"
+    },
+    "smtp": {
+      "host": "{{SMTP_HOST}}",
+      "port": "{{SMTP_PORT}}",
+      "user": "{{SMTP_USER}}",
+      "from_email": "{{FROM_EMAIL}}",
+      "reply_to": "{{REPLY_TO}}"
+    },
+    "endpoints": {
+      "openai_api_url": "https://api.openai.com/v1/chat/completions",
+      "openrouter_api_url": "https://openrouter.ai/api/v1/chat/completions"
+    }
+  }
+}
