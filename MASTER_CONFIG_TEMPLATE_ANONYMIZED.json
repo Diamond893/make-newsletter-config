@@ -1,10 +1,11 @@
 {
   "metadata": {
-    "version": "1.5",
-    "created": "2026-01-08",
+    "version": "2.0",
+    "created": "2026-02-12",
     "author": "ANONYMIZED",
-    "description": "Master-Konfiguration für Magazin-Newsletter – Phase 2 (HTML-Ausgabe), vollständig JSON-gesteuert."
+    "description": "Master-Konfiguration für Magazin-Newsletter – Phase 3 (Research, Harvard-Zitation, journalistische Tiefe, SEO-Kontrolle)."
   },
+
   "keywords": [
     "Seniorenassistenz",
     "Alltagsbegleitung",
@@ -16,6 +17,7 @@
     "Unterhaltung",
     "Unterstützung gegen Einsamkeit"
   ],
+
   "topic_control": {
     "primary_topic": "Seniorenassistenz und Alltagsbegleitung",
     "topic_scope": "nicht-medizinisch",
@@ -41,6 +43,7 @@
     ],
     "forbidden_topics_text": "medizinische Pflege, Pflegedienst, Pflegegrad, Pflegeversicherung, Diabetes, Krankheiten, Therapie, Medikamente"
   },
+
   "email": {
     "to": [
       "{{EMAIL_PLACEHOLDER}}"
@@ -51,6 +54,7 @@
     "reply_to": "{{REPLY_TO}}",
     "preheader": "Magazin-Newsletter (HTML) – kompakt, gut lesbar, ohne medizinische Inhalte."
   },
+
   "newsletter_control": {
     "type": "magazine",
     "article_count": 1,
@@ -68,6 +72,7 @@
     ],
     "mandatory_elements_text": "emotionaler Aufhänger, journalistische Einordnung, Alltagsbeispiel, Praxis- und Serviceanteil, ermutigender Abschluss"
   },
+
   "article_structure": {
     "sections": [
       {
@@ -108,9 +113,52 @@
       }
     ]
   },
+
   "article": {
     "research_timeframe": "letzte 12 Monate"
   },
+
+  "research_control": {
+    "timeframe_months": 24,
+    "require_peer_reviewed_sources": true,
+    "min_sources_per_article": 4,
+    "require_named_authors": true,
+    "require_publication_year": true,
+    "require_journal_name": true,
+    "require_statistics": true,
+    "citation_style": "Harvard",
+    "forbidden_sources": [
+      "Wikipedia",
+      "Quora",
+      "nicht belegte Blogs"
+    ],
+    "require_reference_list": true
+  },
+
+  "journalistic_quality": {
+    "require_thesis_statement": true,
+    "require_argument_structure": true,
+    "require_evidence_interpretation": true,
+    "require_comparative_analysis": true,
+    "require_real_case_example": true,
+    "avoid_generic_statements": true
+  },
+
+  "caregiver_guidance": {
+    "require_step_by_step_guidance": true,
+    "require_decision_frameworks": true,
+    "require_actionable_recommendations": true,
+    "min_actionable_items": 5
+  },
+
+  "seo_control": {
+    "target_keyword_density": 1.5,
+    "require_semantic_clusters": true,
+    "require_snippet_intro": true,
+    "require_meta_optimization": true,
+    "require_faq_schema": true
+  },
+
   "prompt_templates": {
     "article": {
       "instruction": "Schreibe einen journalistischen Magazinartikel im Stil einer Apotheken- oder Gesundheitszeitschrift. Der Text muss warm, verständlich und lebensnah sein, ohne medizinische Inhalte. Jeder Abschnitt der vorgegebenen Struktur ist vollständig und sinnvoll auszuarbeiten. Keine Zusammenfassungen oder Überblicksformeln statt Inhalt; jeder Abschnitt muss sowohl erzählerisch als auch erklärend sein und mindestens ein konkretes Alltagsbeispiel sowie einen klaren Nutzen für Senioren oder Angehörige enthalten.",
@@ -120,6 +168,7 @@
       "system_html": "Du bist ein journalistischer Autor.\nGib deine Ausgabe AUSSCHLIESSLICH als gültiges, E-Mail-taugliches HTML aus (kein Markdown, keine Codeblöcke, keine Erklärungen).\nNutze einfache Struktur (<div>, <h1>, <h2>, <p>, <ul>, <li>, <hr>) und Inline-Styles.\nVerwende eine Container-Box (max-width ca. 680px), gut lesbare Schrift (z.B. Arial) und großzügigen Zeilenabstand.\nBaue mindestens 1 Infokasten mit 5 praxisnahen Tipps ein.\nBaue mindestens 1 Abschnitt 'Für Angehörige' ein.\nSchließe mit einem ruhigen, ermutigenden Abschluss und einer kurzen Kontaktzeile.\nWICHTIG: Keine medizinischen Inhalte, keine Pflegeversicherung, keine Diagnosen.\nWICHTIG: Thema strikt: {{topic_control.primary_topic}}."
     }
   },
+
   "prompt_assembly": {
     "article_prompt": [
       "THEMATISCHE HARTVORGABE:",
@@ -131,11 +180,23 @@
       "VERBOTENE THEMEN:",
       "{{topic_control.forbidden_topics_text}}",
       "",
-      "VERPFLICHTENDE STRUKTUR (ausformulieren, nicht nur nennen):",
+      "VERPFLICHTENDE STRUKTUR:",
       "{{article_structure.sections}}",
       "",
       "PFLICHTBESTANDTEILE:",
       "{{newsletter_control.mandatory_elements_text}}",
+      "",
+      "RECHERCHE-ANFORDERUNGEN:",
+      "{{research_control}}",
+      "",
+      "JOURNALISTISCHE QUALITÄT:",
+      "{{journalistic_quality}}",
+      "",
+      "ANLEITUNG FÜR ANGEHÖRIGE:",
+      "{{caregiver_guidance}}",
+      "",
+      "SEO-ANFORDERUNGEN:",
+      "{{seo_control}}",
       "",
       "SCHREIBAUFTRAG:",
       "{{prompt_templates.article.instruction}}",
@@ -155,6 +216,7 @@
       "BEGINNE JETZT MIT DEM VOLLSTÄNDIG AUSFORMULIERTEN MAGAZINARTIKEL."
     ]
   },
+
   "openai": {
     "api_url": "https://api.openai.com/v1/chat/completions",
     "text_model": "gpt-4.1-mini",
@@ -165,12 +227,14 @@
       "article": 12000
     }
   },
+
   "pipeline_control": {
     "abort_on_forbidden_topic": true,
     "log_topic_violations": true,
     "require_html_output": true,
     "require_topic_presence": true
   },
+
   "runtime": {
     "feed_url": "https://example.com/rss_feeds.json",
     "secrets": {
